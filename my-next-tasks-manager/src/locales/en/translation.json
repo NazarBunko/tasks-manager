@@ -1,0 +1,310 @@
+{
+  "settings_title": "Account Settings",
+  "settings_change_password": "Change Password",
+  "settings_language": "App Language",
+  "label_email": "Email",
+  "label_username": "Username",
+  "label_role": "Role",
+  "placeholder_new_password": "New password",
+  "placeholder_confirm_password": "Confirm new password",
+  "action_save_profile": "SAVE PROFILE DATA",
+  "action_change_password": "CHANGE PASSWORD",
+  "action_logout": "LOG OUT",
+  "action_saving": "Saving...",
+  "auth_please_login": "Please log in.",
+  "button_login": "Log In",
+  
+  "tab_home": "Home",
+  "tab_browse": "Browse",
+  "tab_mytasks": "My Tasks",
+  "tab_messages": "Messages",
+  "tab_account": "Account",
+
+  "error": "Error",
+  "error_edit_task": "Only open tasks can be edited.",
+  "task_not_found": "Task not found.",
+  "back": "Back",
+  "confirm_cancel_title": "Confirm Cancel",
+  "confirm_cancel_task": "Are you sure you want to cancel this task?",
+  "action_no": "No",
+  "action_yes_cancel": "Yes, Cancel",
+  "confirm_reopen_title": "Confirm Reopen",
+  "confirm_reopen_task": "Are you sure you want to reopen this task? All previous bids will be cleared.",
+  "action_yes_reopen": "Yes, Reopen",
+
+  "my_tasks": "My Tasks",
+  "create": "Create",
+
+  "status_all": "All",
+  "status_open": "Open",
+  "status_applied": "Applied",
+  "status_assigned": "Assigned",
+  "status_completed": "Completed",
+  "status_cancelled": "Cancelled",
+
+  "sort_date_newest": "Date (Newest)",
+  "sort_date_oldest": "Date (Oldest)",
+  "sort_price_hightolow": "Price (High to Low)",
+  "sort_price_lowtohigh": "Price (Low to High)",
+
+  "greeting_hello": "Hello",
+  "need_help_title": "Need help? Get it done.",
+  "placeholder_need_done": "In a few words, what do you need done?",
+  "action_get_something_done": "Get Something Done",
+
+  "quick_category_cleaning": "Cleaning",
+  "quick_category_delivery": "Delivery",
+  "quick_category_repair": "Repair",
+  "quick_category_moving": "Moving",
+  "quick_category_other": "Other",
+
+  "logo": "LOGO",
+  "log_out": "LOG OUT",
+  "need_something_done": "Need something done?",
+  "browse_top_categories": "Browse our top categories",
+  "paint_my_apartment": "Paint My Apartment",
+  "clean_my_dirty_kitchen": "Clean My Dirty Kitchen",
+  "mow_my_lawn": "Mow My Lawn",
+  "fix_my_sink": "Fix My Sink",
+
+  "messages": "Messages",
+  "log_in_to_view_messages": "Log in to view messages.",
+  "no_chats_start_conversation": "No chats found. Start a new conversation!",
+
+  "no_messages": "No messages yet.",
+  "send_message_placeholder": "Send a message...",
+
+  "no_tasks_found": "No tasks found.",
+
+  "header_browse_tasks": "Browse Tasks",
+  "placeholder_search_tasks": "Search for tasks...",
+
+  "task_final": "(Final)",
+  "task_est": "(Est)",
+  "task_created": "Created:",
+  "task_offers": "Offers",
+
+  "login": {
+    "header_home": "Home",
+    "header_title": "LOG IN",
+    "header_signup": "Sign Up",
+
+    "welcome": "Welcome Back",
+
+    "email_placeholder": "Email",
+    "password_placeholder": "Password",
+
+    "button": "LOG IN"
+  },
+
+  "signup": {
+    "header_home": "Home",
+    "header_title": "SIGN UP",
+    "header_login": "Log In",
+
+    "form_title": "Create an Account",
+
+    "full_name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+
+    "role_label": "I am signing up as:",
+    "role_worker": "Worker",
+    "role_employer": "Employer",
+
+    "button": "SIGN UP"
+  },
+
+  "auth": {
+    "login": "LOG IN",
+    "signup": "SIGN UP"
+  },
+
+  "header_edit_task": "Edit Task",
+  "header_create_task": "Create New Task",
+  "label_category": "Category",
+  "category_select": "Select Category",
+  "loading": "Loading...",
+  "label_title": "Task Title",
+  "placeholder_title": "Example: 'Paint the room'",
+  "label_description": "Description",
+  "placeholder_description": "Detailed description of the task.",
+  "label_location": "Location (City, Address)",
+  "placeholder_location": "Example: 'Kyiv, Shevchenka St, 10'",
+  "label_deadline": "Deadline",
+  "placeholder_select_date": "Select Date",
+  "label_budget": "Budget (USD)",
+  "placeholder_budget": "Example: 500",
+  "action_update_task": "UPDATE TASK",
+  "action_publish_task": "PUBLISH TASK",
+
+  "success": "Success",
+  "date_error": "Date Error",
+  "error_validation": "Validation Error",
+  
+  "error_employer_category": "Select a category and make sure you are an Employer.",
+  "date_error_past": "Deadline cannot be earlier than today.",
+  "error_save_task": "Failed to save task",
+  
+  "success_task_updated": "Task successfully updated!",
+  "success_task_created": "Task successfully created!",
+
+  "validation_title_min": "Title must be at least 5 characters.",
+  "validation_description_min": "Description must be at least 20 characters.",
+  "validation_budget_positive": "Budget must be a positive number.",
+  "validation_category_required": "Select a category.",
+
+  "mytasks_no_active": "You have no active tasks.",
+  "mytasks_login_required": "Log in to view your tasks.",
+
+  "login_enter_credentials": "Please enter your email and password.",
+  "login_error_title": "Login Error",
+  "login_success_message": "Logged in successfully!",
+
+  "signup_passwords_not_match": "Passwords do not match.",
+  "signup_error_title": "Registration Error",
+  "signup_profile_error_title": "Profile Error",
+  "signup_profile_creation_failed": "Profile creation failed: ",
+  "signup_check_email_title": "Check Email",
+  "signup_check_email_message": "Please check your email to confirm your account.",
+  "signup_success_login": "Registration and login successful!",
+  "error_unknown": "Unknown Error",
+  "error_try_later": "Please try again later.",
+
+  "chat_modal_title": "Start a New Chat",
+  "chat_placeholder_email": "Enter recipient's email",
+  "action_start_chat": "Start Chat",
+  "action_cancel": "Cancel",
+  "chat_error_login": "You must be logged in.",
+  "chat_error_self": "You cannot start a chat with yourself.",
+  "chat_error_user_not_found": "No user found with this email.",
+  "chat_error_create_room": "Failed to create chat room.",
+
+  "unknown": "Unknown",
+  "error_fetching_task_title": "Error fetching task",
+  "application_error_title": "Application Error",
+  "application_submitted_success": "Application submitted successfully!",
+  "application_success_update_error": "Your application was submitted, but there was an error updating the application list.",
+  
+  "assignment_error_title": "Assignment Error",
+  "assignment_error_message": "Failed to update task status. Check RLS on the tasks table.",
+  "assignment_success_message": "Worker successfully assigned!",
+  
+  "unassignment_error_title": "Unassignment Error",
+  "unassignment_success_message": "Assignment cancelled. Task is now open.",
+  
+  "reopen_error_title": "Reopen Error",
+  "reopen_error_message": "Failed to reopen task: ",
+  "reopen_success_message": "Task successfully reopened.",
+  
+  "cancel_error_message": "Failed to cancel task: ",
+  "cancel_success_message": "Task cancelled.",
+
+  "chat_default_username": "Chat",
+  "error_send_message_title": "Send Error",
+
+  "apply_modal_title": "Apply for Task",
+  "apply_modal_subtitle": "Enter your bid and message",
+  "apply_label_bid": "Your Bid (USD)",
+  "apply_placeholder_budget": "Task budget: {{budget}}",
+  "apply_label_message": "Message (why you're a good fit)",
+  "apply_placeholder_message": "I have 5 years of experience in...",
+  
+  "action_submit_application": "Submit Application",
+  "action_submitting": "Submitting...",
+  
+  "apply_error_valid_bid": "Please enter a valid bid amount.",
+  "apply_error_message_min": "Message must be at least 10 characters long.",
+
+  "label_bid": "Bid",
+  "action_unassign": "Unassign",
+  "action_assign": "Assign",
+  
+  "status_pending": "Pending",
+  "status_rejected": "Rejected",
+  "status_status": "Status",
+
+  "header_task_details": "Task Details",
+  "action_reopen_task": "Reopen Task",
+  "action_edit_task": "Edit Task",
+  "action_cancel_task": "Cancel Task",
+
+  "not_specified": "Not specified",
+  
+  "label_final_budget": "Final Budget",
+  "label_status": "Status",
+  "label_applications": "Applications",
+  
+  "action_application_submitted": "APPLICATION SUBMITTED",
+  "action_apply_to_task": "APPLY TO TASK",
+  
+  "section_worker_applications": "Worker Applications",
+  "no_applications": "No applications yet.",
+  
+  "supabase_error_fetching_category": "Supabase error fetching category name:",
+  "error_unknown_fetching_category": "Unknown error fetching category:",
+
+  "filter_categories": "Categories",
+
+  "category_ac_technician": "Air Condition technician",
+  "category_handyman": "HandyMan",
+  "category_electrician": "Electrician",
+  "category_construction_cleaning": "Construction Cleaning",
+  "category_painter": "Painter",
+  "category_home_cleaning": "Home Cleaning",
+  "category_gardening": "Gardening",
+  "category_flooring": "Flooring",
+
+  "confirm_logout": "Are you sure you want to log out?",
+  "action_logout_confirm": "Log Out",
+
+  "completed_error_message": "Failed to completed task: ",
+  "completed_success_message": "Task completed",
+
+  "action_completed_task": "Confirm Task Completed",
+
+  "confirm_completed_title": "Confirm Completion",
+  "confirm_completed_task_message": "Are you sure you want to confirm this task as completed?",
+  "action_yes_completed": "Yes, Confirm",
+
+  "action_rate": "Rate",
+
+  "action_confirm_completed": "Confirm Completed",
+
+  "rating_header": "Rate Worker",
+  "rating_for_worker": "Rating for",
+  "rating_comment_label": "Comment",
+  "rating_placeholder_comment": "Provide feedback on the quality of work...",
+  
+  "action_submit_rating": "Submit Rating",
+  
+  "rating_error_select": "Please select a star rating (1 to 5).",
+  "rating_error_comment_min": "Comment must be at least 5 characters long.",
+
+  "rating_submit_success": "Rating submitted successfully!",
+
+  "role_worker": "Worker",
+  "role_employer": "Employer",
+
+  "header_account_settings": "Account settings",
+
+  "hide_search": "Hide search",
+
+  "filter": "Filter",
+  "sort": "Sort",
+
+  "walk_my_dog": "Walk My Dog",
+  "assemble_furniture": "Assemble Furniture",
+  "install_shelf": "Install Shelf",
+  "tutor_math": "Tutor Math",
+  "deliver_groceries": "Deliver Groceries",
+  "wash_my_car": "Wash My Car",
+
+  "loading_profile": "Loading...",
+
+  "placeholder_old_password": "Current Password",
+
+  "success_password_updated": "Password updated",
+  "success_profile_updated": "Profile updated"
+}

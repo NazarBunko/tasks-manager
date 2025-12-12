@@ -1,0 +1,43 @@
+export const theme = {
+  colors: {
+    accent: "#50FFA1",
+    primary: "#012333",
+    background: "#ffffff",
+    textPrimary: "#000000",
+    textSecondary: "#666666",
+    categoryBackground: "#E5E7EB",
+    categoryText: "#4B5563",
+    shadow: "#000000",
+    inputBorder: "#ccc",
+    ratingStar: '#FFD700',
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    xxl: 32,
+    xxxl: 40,
+    xxxxl: 50,
+  },
+  fontSizes: {
+    xs: 12,
+    sm: 14,
+    md: 16,
+    lg: 18,
+    xl: 22,
+    xxl: 30,
+    xxxl: 40,
+    xxxxl: 50,
+  },
+  fontWeights: {
+    regular: "400" as const,
+    medium: "500" as const,
+    bold: "700" as const,
+  },
+  sizes: {
+    buttonHeight: 40,
+    inputHeight: 100,
+  },
+};

@@ -1,0 +1,309 @@
+{
+  "settings_title": "Налаштування Акаунта",
+  "settings_change_password": "Змінити Пароль",
+  "settings_language": "Мова Додатка",
+  "label_email": "Електронна пошта",
+  "label_username": "Ім'я користувача",
+  "label_role": "Роль",
+  "placeholder_new_password": "Новий пароль",
+  "placeholder_confirm_password": "Підтвердьте новий пароль",
+  "action_save_profile": "ЗБЕРЕГТИ ДАНІ ПРОФІЛЮ",
+  "action_change_password": "ЗМІНИТИ ПАРОЛЬ",
+  "action_logout": "ВИЙТИ",
+  "action_saving": "Збереження...",
+  "auth_please_login": "Будь ласка, увійдіть.",
+  "button_login": "Увійти",
+
+  "tab_home": "Головна",
+  "tab_browse": "Перегляд",
+  "tab_mytasks": "Завдання",
+  "tab_messages": "Чати",
+  "tab_account": "Профіль",
+
+  "error": "Помилка",
+  "error_edit_task": "Редагувати можна лише відкриті завдання.",
+  "task_not_found": "Завдання не знайдено.",
+  "back": "Назад",
+  "confirm_cancel_title": "Підтвердити скасування",
+  "confirm_cancel_task": "Ви впевнені, що хочете скасувати це завдання?",
+  "action_no": "Ні",
+  "action_yes_cancel": "Так, скасувати",
+  "confirm_reopen_title": "Підтвердити повторне відкриття",
+  "confirm_reopen_task": "Ви впевнені, що хочете знову відкрити це завдання? Усі попередні ставки будуть видалені.",
+  "action_yes_reopen": "Так, відкрити знову",
+
+  "my_tasks": "Мої завдання",
+  "create": "Створити",
+
+  "status_all": "Усі",
+  "status_open": "Відкрите",
+  "status_applied": "Подані заявки",
+  "status_assigned": "Призначено",
+  "status_completed": "Виконано",
+  "status_cancelled": "Скасовано",
+
+  "sort_date_newest": "Дата (спочатку нові)",
+  "sort_date_oldest": "Дата (спочатку старі)",
+  "sort_price_hightolow": "Ціна (від високої до низької)",
+  "sort_price_lowtohigh": "Ціна (від низької до високої)",
+
+  "greeting_hello": "Привіт",
+  "need_help_title": "Потрібна допомога? Ми все зробимо.",
+  "placeholder_need_done": "Коротко опишіть, що потрібно зробити?",
+  "action_get_something_done": "Отримати допомогу",
+
+  "quick_category_cleaning": "Прибирання",
+  "quick_category_delivery": "Доставка",
+  "quick_category_repair": "Ремонт",
+  "quick_category_moving": "Переїзд",
+  "quick_category_other": "Інше",
+
+  "logo": "LOGO",
+  "log_out": "Вийти",
+  "need_something_done": "Потрібно щось зробити?",
+  "browse_top_categories": "Перегляньте наші популярні категорії",
+  "paint_my_apartment": "Пофарбувати мою квартиру",
+  "clean_my_dirty_kitchen": "Помити мою брудну кухню",
+  "mow_my_lawn": "Постригти газон",
+  "fix_my_sink": "Полагодити мій умивальник",
+
+  "messages": "Повідомлення",
+  "log_in_to_view_messages": "Увійдіть, щоб переглянути повідомлення.",
+  "no_chats_start_conversation": "Чатів не знайдено. Розпочніть нову розмову!",
+
+  "no_messages": "Повідомлень ще немає.",
+  "send_message_placeholder": "Надіслати повідомлення...",
+
+  "no_tasks_found": "Завдань не знайдено.",
+
+  "header_browse_tasks": "Знайти завдання",
+  "placeholder_search_tasks": "Пошук завдання...",
+
+  "task_final": "(Фінальна)",
+  "task_est": "(Орієнтовна)",
+  "task_created": "Створено:",
+  "task_offers": "Пропозицій",
+
+  "login": {
+    "header_home": "Головна",
+    "header_title": "Вхід",
+    "header_signup": "Реєстрація",
+
+    "welcome": "З поверненням",
+
+    "email_placeholder": "Ел. пошта",
+    "password_placeholder": "Пароль",
+
+    "button": "УВІЙТИ"
+  },
+
+  "signup": {
+    "header_home": "Головна",
+    "header_title": "Реєстрація",
+    "header_login": "Вхід",
+
+    "form_title": "Створити акаунт",
+
+    "full_name": "Повне імʼя",
+    "email": "Ел. пошта",
+    "password": "Пароль",
+    "confirm_password": "Підтвердіть пароль",
+
+    "role_label": "Я реєструюся як:",
+    "role_worker": "Працівник",
+    "role_employer": "Роботодавець",
+
+    "button": "ЗАРЕЄСТРУВАТИСЯ"
+  },
+
+  "auth": {
+    "login": "ВХІД",
+    "signup": "РЕЄСТРАЦІЯ"
+  },
+
+  "header_edit_task": "Редагувати Завдання",
+  "header_create_task": "Створити Нове Завдання",
+  "label_category": "Категорія",
+  "category_select": "Оберіть Категорію",
+  "loading": "Завантаження...",
+  "label_title": "Заголовок Завдання",
+  "placeholder_title": "Приклад: 'Пофарбувати кімнату'",
+  "label_description": "Опис",
+  "placeholder_description": "Детальний опис завдання.",
+  "label_location": "Місцезнаходження (Місто, Адреса)",
+  "placeholder_location": "Приклад: 'Київ, вул. Шевченка, 10'",
+  "label_deadline": "Кінцевий термін",
+  "placeholder_select_date": "Оберіть Дату",
+  "label_budget": "Бюджет (USD)",
+  "placeholder_budget": "Приклад: 500",
+  "action_update_task": "ОНОВИТИ ЗАВДАННЯ",
+  "action_publish_task": "ОПУБЛІКУВАТИ ЗАВДАННЯ",
+
+  "success": "Успіх",
+  "date_error": "Помилка Дати",
+  "error_validation": "Помилка Валідації",
+
+  "error_employer_category": "Оберіть категорію та переконайтесь, що ви є Замовником.",
+  "date_error_past": "Кінцевий термін не може бути раніше сьогоднішньої дати.",
+  "error_save_task": "Не вдалося зберегти завдання",
+  
+  "success_task_updated": "Завдання успішно оновлено!",
+  "success_task_created": "Завдання успішно створено!",
+
+  "validation_title_min": "Заголовок має містити щонайменше 5 символів.",
+  "validation_description_min": "Опис має містити щонайменше 20 символів.",
+  "validation_budget_positive": "Бюджет має бути додатним числом.",
+  "validation_category_required": "Оберіть категорію.",
+
+  "mytasks_no_active": "Ви не маєте активних завдань.",
+  "mytasks_login_required": "Увійдіть, щоб переглянути ваші завдання.",
+
+  "login_enter_credentials": "Будь ласка, введіть вашу електронну пошту та пароль.",
+  "login_error_title": "Помилка Входу",
+  "login_success_message": "Успішний вхід!",
+
+  "signup_passwords_not_match": "Паролі не збігаються.",
+  "signup_error_title": "Помилка реєстрації",
+  "signup_profile_error_title": "Помилка профілю",
+  "signup_profile_creation_failed": "Профіль не створено: ",
+  "signup_check_email_title": "Перевірте пошту",
+  "signup_check_email_message": "Перевірте вашу електронну пошту для підтвердження.",
+  "signup_success_login": "Реєстрація та вхід виконано успішно!",
+  "error_unknown": "Невідома помилка",
+  "error_try_later": "Спробуйте пізніше.",
+
+  "chat_modal_title": "Розпочати Новий Чат",
+  "chat_placeholder_email": "Введіть email отримувача",
+  "action_start_chat": "Розпочати Чат",
+  "action_cancel": "Скасувати",
+  "chat_error_login": "Ви повинні бути авторизовані.",
+  "chat_error_self": "Ви не можете розпочати чат із собою.",
+  "chat_error_user_not_found": "Користувача з таким email не знайдено.",
+  "chat_error_create_room": "Не вдалося створити кімнату чату.",
+
+  "unknown": "Невідомо",
+  "error_fetching_task_title": "Помилка завантаження завдання",
+  "application_error_title": "Помилка заявки",
+  "application_submitted_success": "Заявку успішно подано!",
+  "application_success_update_error": "Вашу заявку подано, але сталася помилка при оновленні списку заявок.",
+  
+  "assignment_error_title": "Помилка призначення",
+  "assignment_error_message": "Не вдалося оновити статус завдання. Перевірте RLS на таблиці tasks.",
+  "assignment_success_message": "Виконавця успішно призначено!",
+  
+  "unassignment_error_title": "Помилка зняття призначення",
+  "unassignment_success_message": "Призначення скасовано. Завдання знову відкрите.",
+  
+  "reopen_error_title": "Помилка поновлення",
+  "reopen_error_message": "Не вдалося поновити завдання: ",
+  "reopen_success_message": "Завдання успішно поновлено.",
+  
+  "cancel_error_message": "Не вдалося скасувати завдання: ",
+  "cancel_success_message": "Завдання скасовано.",
+
+  "chat_default_username": "Чат",
+  "error_send_message_title": "Помилка Надсилання",
+
+  "apply_modal_title": "Подати Заявку на Завдання",
+  "apply_modal_subtitle": "Введіть вашу ставку та повідомлення",
+  "apply_label_bid": "Ваша Ставка (USD)",
+  "apply_placeholder_budget": "Бюджет завдання: {{budget}}",
+  "apply_label_message": "Повідомлення (чому ви підходите)",
+  "apply_placeholder_message": "Я маю 5 років досвіду в...",
+  
+  "action_submit_application": "Подати Заявку",
+  "action_submitting": "Надсилання...",
+  
+  "apply_error_valid_bid": "Будь ласка, введіть дійсну суму ставки.",
+  "apply_error_message_min": "Повідомлення має містити щонайменше 10 символів.",
+
+  "label_bid": "Ставка",
+  "action_unassign": "Зняти",
+  "action_assign": "Призначити",
+  
+  "status_pending": "Очікує",
+  "status_rejected": "Відхилено",
+  "status_status": "Статус",
+
+  "header_task_details": "Деталі Завдання",
+  "action_reopen_task": "Поновити Завдання",
+  "action_edit_task": "Редагувати Завдання",
+  "action_cancel_task": "Скасувати Завдання",
+
+  "not_specified": "Не вказано",
+  "label_final_budget": "Фінальний Бюджет",
+  "label_status": "Статус",
+  "label_applications": "Заявки",
+  
+  "action_application_submitted": "ЗАЯВКУ ПОДАНО",
+  "action_apply_to_task": "ПОДАТИ ЗАЯВКУ",
+  
+  "section_worker_applications": "Заявки Виконавців",
+  "no_applications": "Заявок поки що немає.",
+  
+  "supabase_error_fetching_category": "Помилка Supabase при отриманні назви категорії:",
+  "error_unknown_fetching_category": "Невідома помилка при отриманні категорії:",
+
+  "filter_categories": "Категорії",
+
+  "category_handyman": "Майстер на всі руки",
+  "category_ac_technician": "Технік з кондиціонування",
+  "category_electrician": "Електрик",
+  "category_construction_cleaning": "Прибирання сміття",
+  "category_painter": "Маляр",
+  "category_home_cleaning": "Прибирання будинку",
+  "category_gardening": "Садівництво",
+  "category_flooring": "Встановлення підлоги",
+
+  "confirm_logout": "Ви впевнені, що бажаєте вийти з облікового запису?",
+  "action_logout_confirm": "Вийти",
+
+  "completed_error_message": "Помилка виконання завдання: ",
+  "completed_success_message": "Завдання виконано",
+
+  "action_completed_task": "Завдання виконано",
+
+  "confirm_completed_title": "Підтвердити Завершення",
+  "confirm_completed_task_message": "Ви впевнені, що бажаєте підтвердити виконання цього завдання?",
+  "action_yes_completed": "Так, Підтвердити",
+
+  "action_rate": "Оцінити",
+  
+  "action_confirm_completed": "Підтвердити Виконання",
+
+  "rating_header": "Оцінити Виконавця",
+  "rating_for_worker": "Оцінка для",
+  "rating_comment_label": "Коментар",
+  "rating_placeholder_comment": "Надайте відгук про якість роботи...",
+  
+  "action_submit_rating": "Надіслати Оцінку",
+  
+  "rating_error_select": "Будь ласка, оберіть кількість зірок (від 1 до 5).",
+  "rating_error_comment_min": "Коментар має містити щонайменше 5 символів.",
+
+  "rating_submit_success": "Оцінка успішно надіслана!",
+
+  "role_worker": "Працівник",
+  "role_employer": "Роботодавець",
+
+  "header_account_settings": "Налаштування профілю",
+
+  "hide_search": "Приховати пошук",
+
+  "filter": "Фільтр",
+  "sort": "Сортування",
+
+  "walk_my_dog": "Вигуляти собаку",
+  "assemble_furniture": "Зібрати меблі",
+  "install_shelf": "Встановити полицю",
+  "tutor_math": "Репетитор з математики",
+  "deliver_groceries": "Доставити продукти",
+  "wash_my_car": "Помити машину",
+
+  "loading_profile": "Завантаження...",
+
+  "placeholder_old_password": "Поточний пароль",
+  
+  "success_password_updated": "Пароль оновлено",
+  "success_profile_updated": "Дані оновлено"
+}
