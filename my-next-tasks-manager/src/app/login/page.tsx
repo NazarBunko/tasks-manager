@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/auth.store';
 import { loginUser } from '@/actions/login';
 import { theme } from '@/styles/theme';
+import { customAlert } from '@/utils/notification';
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -23,7 +24,7 @@ export default function LoginPage() {
     e.preventDefault();
 
     if (!email || !password) {
-      alert(t('login_enter_credentials') || "Please enter your email and password.");
+      customAlert(t('error') || "Error", t('login_enter_credentials') || "Please enter your email and password.");
       return;
     }
 
@@ -31,7 +32,7 @@ export default function LoginPage() {
 
     if (result.status === 'success' && result.user && result.accessToken) {
       
-      alert(t('login_success_message') || 'Logged in successfully!');
+      customAlert(t('success') || "Success", t('login_success_message') || 'Logged in successfully!');
       
       setAuthState(
         "authenticated", 
@@ -44,7 +45,7 @@ export default function LoginPage() {
       const errorTitle = t('login_error_title') || 'Login Error';
       const errorMessage = result.message || t('error_try_later') || 'Please try again later.';
       
-      alert(`${errorTitle}: ${errorMessage}`);
+      customAlert(errorTitle, errorMessage);
     }
   };
 

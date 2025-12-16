@@ -37,7 +37,7 @@ export default function MessagesScreen() {
     const loadChats = async () => {
       await fetchChats();
     };
-  
+    
     loadChats();
   }, [fetchChats]);
   

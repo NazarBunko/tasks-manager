@@ -1,44 +1,28 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { User } from "@/store/auth.store";
 import { Task } from "@/types/task";
-import { Category } from "@/types/category";
-import {
-  handleSaveTask,
-  handleCategorySelect,
-  handleDateChange,
-  getError,
-  initializeForm,
-  customAlert,
-} from "@/services/create-task";
+import { useCreateTask } from "@/hooks/useCreateTask";
 
 const Portal = ({ children }: { children: React.ReactNode }) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const init = async () => {
+    const mounted = async () => {
       setMounted(true);
-    };
-
-    init();
-
+    }
+    
+    mounted();
     return () => setMounted(false);
   }, []);
 
-  if (!mounted) return null;
-
-  if (typeof document === "undefined") return null;
+  if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(children, document.body);
 };
-
-interface ZodIssue {
-  message: string;
-  path: (string | number)[];
-}
 
 interface CreateTaskModalProps {
   isVisible: boolean;
@@ -49,114 +33,33 @@ interface CreateTaskModalProps {
   currentUserRole: "Employer" | "Worker" | undefined;
 }
 
-const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
-  isVisible,
-  onClose,
-  onSave,
-  taskToEdit,
-  currentUser,
-  currentUserRole,
-}) => {
+const CreateTaskModal: React.FC<CreateTaskModalProps> = (props) => {
+  const { isVisible, onClose } = props;
   const { t } = useTranslation();
-  const mountedRef = useRef(true);
 
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [budget, setBudget] = useState("");
-  const [location, setLocation] = useState("");
-  const [deadlineDate, setDeadlineDate] = useState<Date | null>(null);
-  const [validationErrors, setValidationErrors] = useState<ZodIssue[]>([]);
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
-    null
-  );
-  const [selectedCategoryName, setSelectedCategoryName] = useState("");
-  const [isCategoryPickerVisible, setIsCategoryPickerVisible] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [dataLoading, setDataLoading] = useState(false);
-
-  const isEditing = !!taskToEdit;
-  const isEmployer = currentUserRole === "Employer";
-
-  useEffect(() => {
-    if (isVisible) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isVisible]);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    if (isVisible) {
-      initializeForm({
-        isVisible,
-        taskToEdit,
-        t,
-        mounted: mountedRef,
-        setDataLoading,
-        setValidationErrors,
-        setCategories,
-        setTitle,
-        setDescription,
-        setBudget,
-        setLocation,
-        setDeadlineDate,
-        setSelectedCategoryId,
-        setSelectedCategoryName,
-      });
-    }
-
-    return () => {
-      mountedRef.current = false;
-    };
-  }, [isVisible, taskToEdit, t]);
-
-  const handleSave = async () => {
-    if (!currentUser) {
-      customAlert(
-        t("error") || "Error",
-        t("error_login_required") || "Please log in to create a task."
-      );
-      return;
-    }
-
-    await handleSaveTask({
-      title,
-      description,
-      budget,
-      location,
-      deadlineDate,
-      selectedCategoryId,
-      isEditing,
-      taskToEdit,
-      currentUser,
-      isEmployer,
-      t,
-      onSave,
-      setLoading,
-      setValidationErrors,
-    });
-  };
-
-  const handleLocalCategorySelect = (id: number, name: string) => {
-    handleCategorySelect(
-      id,
-      name,
-      setSelectedCategoryId,
-      setSelectedCategoryName,
-      setIsCategoryPickerVisible
-    );
-  };
-
-  const handleLocalDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    handleDateChange(e, t, setDeadlineDate);
-  };
-
-  const getLocalError = (field: string) => getError(field, validationErrors);
+  const {
+    categories,
+    title,
+    setTitle,
+    description,
+    setDescription,
+    budget,
+    setBudget,
+    location,
+    setLocation,
+    deadlineDate,
+    selectedCategoryId,
+    selectedCategoryName,
+    isCategoryPickerVisible,
+    loading,
+    dataLoading,
+    isEditing,
+    saveTask,
+    onCategorySelect,
+    onDateChange,
+    getFieldError,
+    toggleCategoryPicker,
+  } = useCreateTask({ ...props, t });
 
   if (!isVisible) return null;
 
@@ -200,7 +103,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                handleSave();
+                saveTask();
               }}
               className="space-y-4"
             >
@@ -211,7 +114,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 <button
                   type="button"
                   className="w-full flex justify-between items-center border border-gray-300 rounded-lg px-4 py-2 bg-white text-gray-700 hover:border-[#012333] transition duration-150"
-                  onClick={() => setIsCategoryPickerVisible((prev) => !prev)}
+                  onClick={toggleCategoryPicker}
                   disabled={dataLoading || loading}
                 >
                   <span className="text-base truncate">
@@ -246,9 +149,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                             ? "bg-indigo-100 text-[#012333] font-semibold"
                             : "text-gray-700"
                         }`}
-                        onClick={() =>
-                          handleLocalCategorySelect(cat.id, cat.name)
-                        }
+                        onClick={() => onCategorySelect(cat.id, cat.name)}
                       >
                         <span>{cat.name}</span>
                         {selectedCategoryId === cat.id && (
@@ -270,9 +171,9 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                     ))}
                   </div>
                 )}
-                {getLocalError("category_id") && (
+                {getFieldError("category_id") && (
                   <p className="text-xs text-red-500 mt-1">
-                    {getLocalError("category_id")?.message}
+                    {getFieldError("category_id")?.message}
                   </p>
                 )}
               </div>
@@ -283,7 +184,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 </label>
                 <input
                   className={`w-full border rounded-lg px-4 py-2 text-gray-900 placeholder:text-gray-500 transition duration-150 outline-none focus:ring-1 focus:ring-[#012333] focus:border-[#012333] ${
-                    getLocalError("title")
+                    getFieldError("title")
                       ? "border-red-500"
                       : "border-gray-300"
                   }`}
@@ -292,9 +193,9 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={100}
                 />
-                {getLocalError("title") && (
+                {getFieldError("title") && (
                   <p className="text-xs text-red-500 mt-1">
-                    {getLocalError("title")?.message}
+                    {getFieldError("title")?.message}
                   </p>
                 )}
               </div>
@@ -305,7 +206,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 </label>
                 <textarea
                   className={`w-full border rounded-lg px-4 py-2 text-gray-900 placeholder:text-gray-500 transition duration-150 outline-none focus:ring-1 focus:ring-[#012333] focus:border-[#012333] resize-none ${
-                    getLocalError("description")
+                    getFieldError("description")
                       ? "border-red-500"
                       : "border-gray-300"
                   }`}
@@ -317,9 +218,9 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                   rows={4}
                   maxLength={500}
                 />
-                {getLocalError("description") && (
+                {getFieldError("description") && (
                   <p className="text-xs text-red-500 mt-1">
-                    {getLocalError("description")?.message}
+                    {getFieldError("description")?.message}
                   </p>
                 )}
               </div>
@@ -350,7 +251,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                         ? deadlineDate.toISOString().split("T")[0]
                         : ""
                     }
-                    onChange={handleLocalDateChange}
+                    onChange={onDateChange}
                     min={new Date().toISOString().split("T")[0]}
                   />
                 </div>
@@ -362,7 +263,7 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                 </label>
                 <input
                   className={`w-full border rounded-lg px-4 py-2 text-gray-900 placeholder:text-gray-500 transition duration-150 outline-none focus:ring-1 focus:ring-[#012333] focus:border-[#012333] ${
-                    getLocalError("budget")
+                    getFieldError("budget")
                       ? "border-red-500"
                       : "border-gray-300"
                   }`}
@@ -373,9 +274,9 @@ const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
                   }
                   inputMode="numeric"
                 />
-                {getLocalError("budget") && (
+                {getFieldError("budget") && (
                   <p className="text-xs text-red-500 mt-1">
-                    {getLocalError("budget")?.message}
+                    {getFieldError("budget")?.message}
                   </p>
                 )}
               </div>

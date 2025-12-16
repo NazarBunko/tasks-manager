@@ -3,7 +3,8 @@ import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth.store";
 import { useTranslation } from "react-i18next";
 import { updateUserProfile, changeUserPassword } from "@/actions/profile";
-import { logoutUser } from "@/actions/logot";
+import { logoutUser } from "@/actions/loguot";
+import { customAlert } from "@/utils/notification";
 
 export const useAccount = () => {
   const { t } = useTranslation();
@@ -27,27 +28,12 @@ export const useAccount = () => {
   useEffect(() => {
     const loadUserData = async () => {
       if (user?.username) {
-        
         setName(user.username);
       }
     };
-  
+
     loadUserData();
   }, [user]);
-
-  const customAlert = (
-    title: string,
-    message: string,
-    onConfirm?: () => void
-  ) => {
-    if (typeof window !== "undefined") {
-      setTimeout(() => {
-        if (window.confirm(`${title}\n\n${message}`)) {
-          if (onConfirm) onConfirm();
-        }
-      }, 100);
-    }
-  };
 
   const handleUpdateProfile = async () => {
     if (!name.trim()) {
@@ -102,9 +88,8 @@ export const useAccount = () => {
     setIsUpdatingPassword(false);
 
     if (result.status === "success") {
-      customAlert(t("success"), t("success_password_updated"), async () => {
-        await handleLogout();
-      });
+      customAlert(t("success"), t("success_password_updated"));
+      handleLogout()
       setOldPassword("");
       setNewPassword("");
       setConfirmNewPassword("");
@@ -120,7 +105,8 @@ export const useAccount = () => {
   };
 
   const confirmLogout = () => {
-    customAlert(t("action_logout"), t("confirm_logout"), handleLogout);
+    customAlert(t("action_logout"), t("confirm_logout"));
+    handleLogout();
   };
 
   const navigateToLogin = () => router.push("/login");

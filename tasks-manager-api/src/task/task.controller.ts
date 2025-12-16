@@ -16,6 +16,7 @@ import { UpdateTaskDto, TaskStatus } from './dto/update-task.dto';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import type { Request } from 'express';
 import { TaskService } from './task.service';
+import { TaskOwnerGuard } from './guards/task-owner.guard';
 
 interface RequestWithUser extends Request {
   user: {
@@ -90,11 +91,13 @@ export class TaskController {
   }
 
   @Patch(':id/reopen')
+  @UseGuards(TaskOwnerGuard)
   async reopen(@Param('id', ParseIntPipe) id: number) {
     return this.taskService.reopen(id);
   }
 
   @Patch(':id')
+  @UseGuards(TaskOwnerGuard)
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateTaskDto: UpdateTaskDto,
@@ -103,6 +106,7 @@ export class TaskController {
   }
 
   @Delete(':id')
+  @UseGuards(TaskOwnerGuard)
   async remove(@Param('id', ParseIntPipe) id: number) {
     return this.taskService.remove(id);
   }

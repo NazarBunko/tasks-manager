@@ -256,7 +256,7 @@
   "category_gardening": "Gardening",
   "category_flooring": "Flooring",
 
-  "confirm_logout": "Are you sure you want to log out?",
+  "confirm_logout": "You have successfully logged out",
   "action_logout_confirm": "Log Out",
 
   "completed_error_message": "Failed to completed task: ",

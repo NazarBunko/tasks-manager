@@ -1,24 +1,16 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import { io } from "socket.io-client";
 
 export const useUnreadMessages = () => {
-  const { user, accessToken } = useAuthStore();
-  const [unreadCount, setUnreadCount] = useState(0);
+  const { user, accessToken, setUnreadCount } = useAuthStore();
 
   useEffect(() => {
-    if (!user?.id || !accessToken) {
-      const setAsyncUnreadCount = async () => {
-        setUnreadCount(0);
-      }
-
-      setAsyncUnreadCount();
-      return;
-    }
+    if (!user?.id || !accessToken) return;
 
     const fetchInitialCount = async () => {
       try {
-        const res = await fetch("http://localhost:3001/chats/unread", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/chats/unread`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -37,10 +29,11 @@ export const useUnreadMessages = () => {
 
     fetchInitialCount();
 
-    const socket = io("http://localhost:3001");
-
-    socket.on("connect", () => {
-      socket.emit("joinApp", { userId: user.id });
+    const socket = io(process.env.NEXT_PUBLIC_API_URL, {
+      auth: {
+        token: accessToken,
+      },
+      transports: ["websocket"],
     });
 
     socket.on("unreadCountUpdate", (count: number) => {
@@ -50,7 +43,7 @@ export const useUnreadMessages = () => {
     return () => {
       socket.disconnect();
     };
-  }, [user?.id, accessToken]);
+  }, [user?.id, accessToken, setUnreadCount]);
 
-  return { unreadCount };
+  return { unreadCount: user?.unread_messages_count || 0 };
 };

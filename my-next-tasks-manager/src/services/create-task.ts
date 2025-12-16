@@ -5,7 +5,8 @@ import * as z from "zod";
 import React from "react";
 import { Task } from "@/types/task";
 import { Category } from "@/types/category";
-import { useAuthStore } from "@/store/auth.store";
+import { apiClient } from "@/lib/api-client";
+import { customAlert } from "@/utils/notification";
 
 interface User {
   id: string;
@@ -50,10 +51,6 @@ interface InitializeFormProps {
   setSelectedCategoryName: React.Dispatch<React.SetStateAction<string>>;
 }
 
-export const customAlert = (title: string, message: string) => {
-  window.alert(`${title}\n${message}`);
-};
-
 export const initializeForm = async ({
   isVisible,
   taskToEdit,
@@ -76,13 +73,11 @@ export const initializeForm = async ({
   setValidationErrors([]);
 
   try {
-    const res = await fetch("http://localhost:3001/categories");
-    if (!res.ok) throw new Error("Failed to fetch categories");
-    const data = await res.json();
+    const { data } = await apiClient.get<Category[]>("/categories");
 
     if (!mounted.current) return;
 
-    const fetchedCategories = (data as Category[]) || [];
+    const fetchedCategories = data || [];
     setCategories(fetchedCategories);
 
     const categoryPlaceholder = t("category_select") || "Select category";
@@ -190,29 +185,12 @@ export const handleSaveTask = async ({
   setLoading(true);
 
   const taskData = result.data;
-  const token = useAuthStore.getState().accessToken;
 
   try {
-    let url = "http://localhost:3001/tasks";
-    let method = "POST";
-
     if (isEditing && taskToEdit) {
-      url = `http://localhost:3001/tasks/${taskToEdit.id}`;
-      method = "PATCH";
-    }
-
-    const res = await fetch(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(taskData),
-    });
-
-    if (!res.ok) {
-      const errorData = await res.json();
-      throw new Error(errorData.message || "Failed to save task");
+      await apiClient.patch(`/tasks/${taskToEdit.id}`, taskData);
+    } else {
+      await apiClient.post("/tasks", taskData);
     }
 
     customAlert(
@@ -225,7 +203,8 @@ export const handleSaveTask = async ({
   } catch (error) {
     customAlert(
       t("error") || "Error",
-      `${t("error_save_task") || "Failed to save task"}`
+        t("error_save_task") ||
+        "Failed to save task"
     );
   } finally {
     setLoading(false);

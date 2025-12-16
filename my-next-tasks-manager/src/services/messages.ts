@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/store/auth.store";
+import { apiClient } from "@/lib/api-client";
 
 export interface Chat {
   id: number;
@@ -17,79 +17,43 @@ export interface Message {
   is_read: boolean;
 }
 
-const getHeaders = () => {
-  const token = useAuthStore.getState().accessToken;
-  return {
-    "Content-Type": "application/json",
-    Authorization: token ? `Bearer ${token}` : "",
-  };
-};
-
-const getErrorMessage = (error: unknown): string => {
-  if (error instanceof Error) return error.message;
-  return String(error);
-};
-
 export const MessagesService = {
   async fetchChats() {
     try {
-      const res = await fetch("http://localhost:3001/chats", {
-        method: "GET",
-        headers: getHeaders(),
-      });
-
-      if (!res.ok) throw new Error("Failed to fetch chats");
-
-      const data = await res.json();
-      return { chats: data as Chat[], error: null };
-    } catch (error: unknown) {
-      return { chats: [], error: { message: getErrorMessage(error) } };
+      const { data } = await apiClient.get<Chat[]>("/chats");
+      return { chats: data, error: null };
+    } catch (error) {
+      return { chats: [], error: { message: error } };
     }
   },
 
   async fetchMessages(chatId: number) {
     try {
-      const res = await fetch(
-        `http://localhost:3001/chats/${chatId}/messages`,
-        {
-          method: "GET",
-          headers: getHeaders(),
-        }
+      const { data } = await apiClient.get<Message[]>(
+        `/chats/${chatId}/messages`
       );
-
-      if (!res.ok) throw new Error("Failed to fetch messages");
-
-      const data = await res.json();
-      return { messages: data as Message[], error: null };
-    } catch (error: unknown) {
-      return { messages: [], error: { message: getErrorMessage(error) } };
+      return { messages: data, error: null };
+    } catch (error) {
+      return { messages: [], error: { message: error } };
     }
   },
 
   async startChat(recipientEmail: string) {
     try {
-      const res = await fetch("http://localhost:3001/chats/start", {
-        method: "POST",
-        headers: getHeaders(),
-        body: JSON.stringify({ email: recipientEmail }),
+      const { data } = await apiClient.post("/chats/start", {
+        email: recipientEmail,
       });
 
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.message || "Error starting chat");
-      }
-
-      const data = await res.json();
       return {
         chatId: data.chatId as number,
         username: data.username as string,
         error: null,
       };
-    } catch (error: unknown) {
+    } catch (error) {
       return {
         chatId: null,
         username: null,
-        error: { message: getErrorMessage(error) },
+        error: { message: error },
       };
     }
   },

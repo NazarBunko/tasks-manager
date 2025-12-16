@@ -1,5 +1,5 @@
+import { apiClient } from "@/lib/api-client";
 import { Task } from "@/types/task";
-import { useAuthStore } from "@/store/auth.store";
 
 export interface FetchBrowseTasksParams {
   searchQuery: string;
@@ -14,35 +14,18 @@ export const fetchBrowseTasks = async ({
   sortBy,
   sortDirection,
 }: FetchBrowseTasksParams): Promise<Task[]> => {
-  const token = useAuthStore.getState().accessToken;
-  const params = new URLSearchParams();
-
-  params.append("status", "Open");
-  params.append("sortBy", sortBy);
-  params.append("sortDirection", sortDirection);
-
-  if (searchQuery) {
-    params.append("searchQuery", searchQuery);
-  }
-
-  if (categoryIds.length > 0) {
-    params.append("categoryIds", categoryIds.join(","));
-  }
-
   try {
-    const res = await fetch(`http://localhost:3001/tasks?${params.toString()}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
+    const { data } = await apiClient.get<Task[]>("/tasks", {
+      params: {
+        status: "Open",
+        sortBy,
+        sortDirection,
+        searchQuery: searchQuery || undefined,
+        categoryIds: categoryIds.length > 0 ? categoryIds.join(",") : undefined,
       },
     });
 
-    if (!res.ok) {
-      throw new Error("Failed to fetch browse tasks");
-    }
-
-    return await res.json();
+    return data;
   } catch (error) {
     console.error(error);
     return [];

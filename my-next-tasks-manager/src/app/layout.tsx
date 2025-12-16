@@ -4,6 +4,7 @@ import "./globals.css";
 import AuthProvider from "@/providers/AuthProvider";
 import I18nProvider from "@/providers/I18nProvider";
 import BottomNavigation from "@/components/UI/BottomNavigation";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,8 @@ export default function RootLayout({
       >
         <I18nProvider>
             <AuthProvider>
+                <Toaster position="top-center" reverseOrder={false} />
+                
                 <div className="min-h-screen bg-white pb-24">
                     {children}
                 </div>

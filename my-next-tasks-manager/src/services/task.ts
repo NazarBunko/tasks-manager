@@ -1,3 +1,4 @@
+import { apiClient } from "@/lib/api-client";
 import { Task } from "@/types/task";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -26,27 +27,10 @@ interface BackendApplication {
   } | null;
 }
 
-const getHeaders = () => {
-  const token = useAuthStore.getState().accessToken;
-  return {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
-  };
-};
-
 export const TaskService = {
   async getUserProfile(userId: string) {
     try {
-      const res = await fetch("http://localhost:3001/users/me", {
-        method: "GET",
-        headers: getHeaders(),
-      });
-
-      if (!res.ok) {
-        return { profile: null, error: "Failed to fetch profile" };
-      }
-
-      const data = await res.json();
+      const { data } = await apiClient.get("/users/me");
       return { profile: data, error: null };
     } catch (error) {
       return { profile: null, error };
@@ -55,14 +39,7 @@ export const TaskService = {
 
   async fetchTaskDetails(taskId: number) {
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}`, {
-        method: "GET",
-        headers: getHeaders(),
-      });
-
-      if (!res.ok) throw new Error("Failed to fetch task");
-
-      const taskData = await res.json();
+      const { data: taskData } = await apiClient.get(`/tasks/${taskId}`);
 
       const mappedTask: Task = {
         ...taskData,
@@ -79,16 +56,10 @@ export const TaskService = {
       const currentUser = useAuthStore.getState().user;
 
       if (currentUser && currentUser.id === mappedTask.employer_id) {
-        const appsRes = await fetch(
-          `http://localhost:3001/applications/task/${taskId}`,
-          {
-            method: "GET",
-            headers: getHeaders(),
-          }
-        );
-
-        if (appsRes.ok) {
-          const appsData: BackendApplication[] = await appsRes.json();
+        try {
+          const { data: appsData } = await apiClient.get<BackendApplication[]>(
+            `/applications/task/${taskId}`
+          );
           applications = appsData.map((app) => ({
             id: app.id,
             task_id: app.taskId,
@@ -100,21 +71,17 @@ export const TaskService = {
             worker_rating: app.worker?.averageRating || 0,
             has_been_rated: false,
           }));
+        } catch (e) {
+          console.error(e);
         }
       } else if (
         currentUser &&
         mappedTask.applied_worker_ids.includes(currentUser.id)
       ) {
-        const appsRes = await fetch(
-          `http://localhost:3001/applications/task/${taskId}`,
-          {
-            method: "GET",
-            headers: getHeaders(),
-          }
-        );
-
-        if (appsRes.ok) {
-          const appsData: BackendApplication[] = await appsRes.json();
+        try {
+          const { data: appsData } = await apiClient.get<BackendApplication[]>(
+            `/applications/task/${taskId}`
+          );
           const myApp = appsData.find((app) => app.workerId === currentUser.id);
 
           if (myApp) {
@@ -132,6 +99,8 @@ export const TaskService = {
               },
             ];
           }
+        } catch (e) {
+          console.error(e);
         }
       }
 
@@ -153,52 +122,33 @@ export const TaskService = {
     message: string
   ) {
     try {
-      const res = await fetch("http://localhost:3001/applications", {
-        method: "POST",
-        headers: getHeaders(),
-        body: JSON.stringify({
-          taskId,
-          bidAmount: Number(bidAmount),
-          message,
-        }),
+      const { data } = await apiClient.post("/applications", {
+        taskId,
+        bidAmount: Number(bidAmount),
+        message,
       });
 
-      if (!res.ok) {
-        const error = await res.json();
-        return { success: false, error: error.message };
-      }
-
-      const data = await res.json();
       return { success: true, data };
     } catch (error) {
-      return { success: false, error };
+      return {
+        success: false,
+        error: error,
+      };
     }
   },
 
   async assignWorker(taskId: number, workerId: string, bidAmount: number) {
     try {
-      const appsRes = await fetch(
-        `http://localhost:3001/applications/task/${taskId}`,
-        {
-          method: "GET",
-          headers: getHeaders(),
-        }
+      const { data: apps } = await apiClient.get<BackendApplication[]>(
+        `/applications/task/${taskId}`
       );
 
-      const apps: BackendApplication[] = await appsRes.json();
       const targetApp = apps.find((a) => a.workerId === workerId);
 
       if (!targetApp) return { success: false, error: "Application not found" };
 
-      const res = await fetch(
-        `http://localhost:3001/applications/${targetApp.id}/accept`,
-        {
-          method: "PATCH",
-          headers: getHeaders(),
-        }
-      );
+      await apiClient.patch(`/applications/${targetApp.id}/accept`);
 
-      if (!res.ok) throw new Error("Failed to assign");
       return { success: true };
     } catch (error) {
       return { success: false, error };
@@ -207,15 +157,10 @@ export const TaskService = {
 
   async unassignWorker(taskId: number, currentWorkerId: string) {
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}`, {
-        method: "PATCH",
-        headers: getHeaders(),
-        body: JSON.stringify({
-          status: "Open",
-          worker_id: null,
-        }),
+      await apiClient.patch(`/tasks/${taskId}`, {
+        status: "Open",
+        worker_id: null,
       });
-      if (!res.ok) throw new Error("Failed");
       return { success: true };
     } catch (error) {
       return { success: false, error };
@@ -224,11 +169,7 @@ export const TaskService = {
 
   async reopenTask(taskId: number) {
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}/reopen`, {
-        method: "PATCH",
-        headers: getHeaders(),
-      });
-      if (!res.ok) throw new Error("Failed");
+      await apiClient.patch(`/tasks/${taskId}/reopen`);
       return { success: true };
     } catch (error) {
       return { success: false, error };
@@ -237,14 +178,9 @@ export const TaskService = {
 
   async cancelTask(taskId: number) {
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}`, {
-        method: "PATCH",
-        headers: getHeaders(),
-        body: JSON.stringify({
-          status: "Cancelled",
-        }),
+      await apiClient.patch(`/tasks/${taskId}`, {
+        status: "Cancelled",
       });
-      if (!res.ok) throw new Error("Failed");
       return { success: true };
     } catch (error) {
       return { success: false, error };
@@ -253,14 +189,9 @@ export const TaskService = {
 
   async completeTask(taskId: number, workerId: string) {
     try {
-      const res = await fetch(`http://localhost:3001/tasks/${taskId}`, {
-        method: "PATCH",
-        headers: getHeaders(),
-        body: JSON.stringify({
-          status: "Completed",
-        }),
+      await apiClient.patch(`/tasks/${taskId}`, {
+        status: "Completed",
       });
-      if (!res.ok) throw new Error("Failed");
       return { success: true };
     } catch (error) {
       return { success: false, error };
@@ -269,12 +200,7 @@ export const TaskService = {
 
   async submitRating(workerId: string, rating: number) {
     try {
-      const res = await fetch(`http://localhost:3001/users/${workerId}/rate`, {
-        method: "POST",
-        headers: getHeaders(),
-        body: JSON.stringify({ rating }),
-      });
-      if (!res.ok) throw new Error("Failed");
+      await apiClient.post(`/users/${workerId}/rate`, { rating });
       return { success: true };
     } catch (error) {
       return { success: false, error };

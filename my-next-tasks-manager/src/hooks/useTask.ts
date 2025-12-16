@@ -3,6 +3,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { Task } from "@/types/task";
 import { User } from "@/store/auth.store";
 import { Application, TaskService } from "@/services/task";
+import { customAlert } from "@/utils/notification";
 
 export const useTaskDetails = (taskId: number) => {
   const { user, accessToken } = useAuthStore();
@@ -32,10 +33,8 @@ export const useTaskDetails = (taskId: number) => {
       setCurrentUserProfile(profile);
     }
 
-    const {
-      task: fetchedTask,
-      applications: fetchedApps,
-    } = await TaskService.fetchTaskDetails(taskId);
+    const { task: fetchedTask, applications: fetchedApps } =
+      await TaskService.fetchTaskDetails(taskId);
 
     if (fetchedTask) setTask(fetchedTask);
     if (fetchedApps) setApplications(fetchedApps);
@@ -46,8 +45,8 @@ export const useTaskDetails = (taskId: number) => {
   useEffect(() => {
     const fetch = async () => {
       fetchDetails();
-    }
-    
+    };
+
     fetch();
   }, [fetchDetails]);
 
@@ -73,8 +72,9 @@ export const useTaskDetails = (taskId: number) => {
     if (res.success) {
       setIsApplyModalVisible(false);
       fetchDetails();
+      customAlert("Success", "Application submitted successfully");
     } else {
-      alert(res.error);
+      customAlert("Error", "Failed to submit application");
     }
     setLoading(false);
   };
@@ -89,8 +89,9 @@ export const useTaskDetails = (taskId: number) => {
     const res = await TaskService.assignWorker(taskId, workerId, bidAmount);
     if (res.success) {
       fetchDetails();
+      customAlert("Success", "Worker assigned successfully");
     } else {
-      alert("Failed to assign worker");
+      customAlert("Error", "Failed to assign worker");
     }
     setLoading(false);
   };
@@ -108,8 +109,9 @@ export const useTaskDetails = (taskId: number) => {
     const res = await TaskService.unassignWorker(taskId, task.worker_id);
     if (res.success) {
       fetchDetails();
+      customAlert("Success", "Worker unassigned successfully");
     } else {
-      alert("Failed to unassign");
+      customAlert("Error", "Failed to unassign");
     }
     setLoading(false);
   };
@@ -120,8 +122,9 @@ export const useTaskDetails = (taskId: number) => {
     const res = await TaskService.reopenTask(taskId);
     if (res.success) {
       fetchDetails();
+      customAlert("Success", "Task reopened successfully");
     } else {
-      alert("Failed to reopen");
+      customAlert("Error", "Failed to reopen");
     }
     setLoading(false);
   };
@@ -132,8 +135,9 @@ export const useTaskDetails = (taskId: number) => {
     const res = await TaskService.cancelTask(taskId);
     if (res.success) {
       fetchDetails();
+      customAlert("Success", "Task canceled successfully");
     } else {
-      alert("Failed to cancel");
+      customAlert("Error", "Failed to cancel");
     }
     setLoading(false);
   };
@@ -152,7 +156,7 @@ export const useTaskDetails = (taskId: number) => {
       const res = await TaskService.completeTask(taskId, wId);
       setLoading(false);
       if (!res.success) {
-        alert("Failed to complete task");
+        customAlert("Error", "Failed to complete task");
         return;
       }
       await fetchDetails();
@@ -166,16 +170,22 @@ export const useTaskDetails = (taskId: number) => {
     setIsRatingModalVisible(true);
   };
 
-  const handleSubmitRating = async (rating: number) => {
-    if (!ratingTarget.workerId) return;
+  const handleSubmitRating = async (
+    workerId: string,
+    rating: number,
+    comment: string
+  ) => {
+    if (!workerId) return;
     setLoading(true);
-    const res = await TaskService.submitRating(ratingTarget.workerId, rating);
+
+    const res = await TaskService.submitRating(workerId, rating);
+
     if (res.success) {
       setIsRatingModalVisible(false);
-      alert("Rating submitted!");
+      customAlert("Success", "Rating submitted!");
       fetchDetails();
     } else {
-      alert("Failed to submit rating");
+      customAlert("Error", "Failed to submit rating");
     }
     setLoading(false);
   };

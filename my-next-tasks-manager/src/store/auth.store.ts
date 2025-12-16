@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { apiClient } from "@/lib/api-client";
 
 export interface User {
   id: string;
@@ -18,8 +19,13 @@ interface AuthState {
   status: SessionStatus;
   user: User | null;
   accessToken: string | null;
-  
-  setAuthState: (status: SessionStatus, userData: User | null, token: string | null) => void;
+
+  setAuthState: (
+    status: SessionStatus,
+    userData: User | null,
+    token: string | null
+  ) => void;
+  setUnreadCount: (count: number) => void;
   logout: () => void;
   checkAuth: () => Promise<void>;
 }
@@ -32,22 +38,18 @@ export const useAuthStore = create<AuthState>((set) => ({
   setAuthState: (status, userData, token) =>
     set({ status, user: userData, accessToken: token }),
 
-  logout: () => set({ status: "unauthenticated", user: null, accessToken: null }),
+  setUnreadCount: (count) =>
+    set((state) => ({
+      user: state.user ? { ...state.user, unread_messages_count: count } : null,
+    })),
+
+  logout: () =>
+    set({ status: "unauthenticated", user: null, accessToken: null }),
 
   checkAuth: async () => {
     set({ status: "loading" });
     try {
-      const res = await fetch("http://localhost:3001/auth/refresh", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-      });
-
-      if (!res.ok) {
-        throw new Error("Session expired");
-      }
-
-      const data = await res.json();
+      const { data } = await apiClient.post("/auth/refresh");
 
       set({
         status: "authenticated",

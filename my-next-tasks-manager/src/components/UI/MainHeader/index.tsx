@@ -3,7 +3,7 @@
 import React from "react";
 import { useAuthStore } from "@/store/auth.store";
 import { useRouter } from "next/navigation";
-import { logoutUser } from "@/actions/logot";
+import { logoutUser } from "@/actions/loguot";
 import { useTranslation } from "react-i18next";
 
 const AuthButtons: React.FC = () => {

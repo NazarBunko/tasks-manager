@@ -1,7 +1,6 @@
 import {
   ConflictException,
   Injectable,
-  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -32,7 +31,7 @@ export class AuthService {
     this.JWT_REFRESH_TOKEN_TTL = configService.getOrThrow<string>(
       'JWT_REFRESH_TOKEN_TTL',
     );
-    this.COOKIE_DOMEIN = configService.getOrThrow<string>('COOKIE_DOMEIN');
+    this.COOKIE_DOMEIN = configService.getOrThrow<string>('COOKIE_DOMAIN');
   }
 
   async register(res: Response, dto: RegisterRequest) {
@@ -70,17 +69,13 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new NotFoundException(
-        'Current email is not registered in our system',
-      );
+      throw new UnauthorizedException('Invalid email or password');
     }
 
     const isValidPassword = await verify(user.password, password);
 
     if (!isValidPassword) {
-      throw new NotFoundException(
-        'Current email is not registered in our system',
-      );
+      throw new UnauthorizedException('Invalid email or password');
     }
 
     return this.auth(res, user);
@@ -117,7 +112,7 @@ export class AuthService {
   }
 
   private auth(res: Response, user: User) {
-    const { accessToken, refreshToken } = this.generateTokens(user.id);
+    const { accessToken, refreshToken } = this.generateTokens(user);
 
     const expiresIn = new Date();
     expiresIn.setTime(
@@ -140,8 +135,16 @@ export class AuthService {
     };
   }
 
-  private generateTokens(id: string) {
-    const payload: JwtPayload = { id };
+  private generateTokens(user: {
+    id: string;
+    email: string;
+    role: string | null;
+  }) {
+    const payload: JwtPayload = {
+      id: user.id,
+      email: user.email,
+      role: user.role ?? '',
+    };
 
     const accessToken = this.jwtService.sign(payload, {
       expiresIn: Number(this.JWT_ACCESS_TOKEN_TTL),
